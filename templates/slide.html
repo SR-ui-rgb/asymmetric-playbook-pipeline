@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=1080, initial-scale=1.0" />
+<title>Asymmetric Playbook — Slide Renderer</title>
+<style>
+  :root {
+    --bg: #121417;
+    --ink: #f3efe6;
+    --muted: #c7c1b6;
+    --rule: rgba(243, 239, 230, 0.35);
+    --serif: Georgia, "Times New Roman", serif;
+    --sans: Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #0b0d0f;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 24px;
+    font-family: var(--sans);
+  }
+
+  .slide {
+    width: 1080px;
+    height: 1350px;
+    position: relative;
+    overflow: hidden;
+    background: var(--bg);
+    color: var(--ink);
+  }
+
+  .topbar {
+    position: relative;
+    z-index: 4;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 68px 76px 0;
+    font-size: 22px;
+    letter-spacing: 0.22em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  /* Mode 1: Cover (2x2 collage + vignette) */
+  .grid-2x2 {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 6px;
+  }
+  .grid-2x2 img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: contrast(1.06) saturate(0.75) brightness(0.72);
+  }
+  .vignette {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background: radial-gradient(
+      circle at 50% 52%,
+      rgba(18, 20, 23, 0.82) 0%,
+      rgba(18, 20, 23, 0.48) 58%,
+      rgba(18, 20, 23, 0.72) 100%
+    );
+  }
+  .cover-copy {
+    position: relative;
+    z-index: 4;
+    height: calc(100% - 96px);
+    padding: 0 90px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-family: var(--serif);
+    font-size: 88px;
+    line-height: 1.08;
+    font-weight: 400;
+  }
+
+  /* Mode 2: Thesis (full-bleed bg + bottom-left scrim) */
+  .bg-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: contrast(1.05) saturate(0.78);
+  }
+  .scrim {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background: linear-gradient(
+      180deg,
+      rgba(18, 20, 23, 0.55) 0%,
+      rgba(18, 20, 23, 0.25) 42%,
+      rgba(18, 20, 23, 0.92) 100%
+    );
+  }
+  .thesis-copy {
+    position: absolute;
+    z-index: 4;
+    left: 76px;
+    right: 76px;
+    bottom: 112px;
+  }
+  .num {
+    font-family: var(--serif);
+    font-size: 78px;
+    line-height: 1;
+    margin-bottom: 16px;
+  }
+  .rule {
+    width: 112px;
+    height: 2px;
+    background: var(--rule);
+    margin-bottom: 28px;
+  }
+  .headline {
+    font-family: var(--serif);
+    font-size: 62px;
+    line-height: 1.15;
+    font-weight: 400;
+    margin-bottom: 22px;
+  }
+  .body {
+    font-size: 34px;
+    line-height: 1.44;
+    color: var(--muted);
+    max-width: 900px;
+  }
+
+  /* Mode 3: Outro (clean dark slate + AP monogram) */
+  .outro-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.04), transparent 60%),
+      var(--bg);
+  }
+  .outro-copy {
+    position: relative;
+    z-index: 4;
+    height: calc(100% - 96px);
+    padding: 48px 90px 120px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 36px;
+  }
+  .logo-wrap {
+    width: 300px;
+    height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .logo-wrap img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+  }
+  .cta {
+    font-family: var(--serif);
+    font-size: 58px;
+    line-height: 1.2;
+    font-weight: 400;
+    max-width: 780px;
+  }
+  .sub {
+    font-size: 32px;
+    color: var(--muted);
+    max-width: 720px;
+  }
+  .handle {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 72px;
+    z-index: 4;
+    text-align: center;
+    font-size: 26px;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+  }
+
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+  <main class="slide" id="slide">
+    <header class="topbar">
+      <span id="brand">THE ASYMMETRIC PLAYBOOK</span>
+      <span id="counter">1/7</span>
+    </header>
+
+    <!-- COVER -->
+    <section id="view-cover" class="hidden">
+      <div class="grid-2x2">
+        <img id="cov-0" alt="" />
+        <img id="cov-1" alt="" />
+        <img id="cov-2" alt="" />
+        <img id="cov-3" alt="" />
+      </div>
+      <div class="vignette"></div>
+      <h1 class="cover-copy" id="cover-title">7 Quiet Systems That Compound</h1>
+    </section>
+
+    <!-- THESIS -->
+    <section id="view-thesis" class="hidden">
+      <img class="bg-img" id="thesis-bg" alt="" />
+      <div class="scrim"></div>
+      <div class="thesis-copy">
+        <div class="num" id="thesis-num">1.</div>
+        <div class="rule"></div>
+        <h1 class="headline" id="thesis-headline">Name the trade-off first.</h1>
+        <p class="body" id="thesis-body">Speed buys you risk. Caution buys you time. Decide which cost you can carry this week.</p>
+      </div>
+    </section>
+
+    <!-- OUTRO -->
+    <section id="view-outro" class="hidden">
+      <div class="outro-bg"></div>
+      <div class="outro-copy">
+        <div class="logo-wrap">
+          <img id="outro-logo" alt="The Asymmetric Playbook monogram" />
+        </div>
+        <h1 class="cta" id="outro-cta">Save this for your next big decision.</h1>
+        <p class="sub" id="outro-sub">Follow for one quiet system a week.</p>
+      </div>
+      <div class="handle" id="outro-handle">@theasymmetricplaybook</div>
+    </section>
+  </main>
+
+  <script>
+    // Default payload (overridden by ?data= URL-encoded JSON or window.__SLIDE_DATA__)
+    const fallback = {
+      type: "thesis", // "cover" | "thesis" | "outro"
+      counter: "2/7",
+      num: "1.",
+      headline: "Name the trade-off first.",
+      body: "Speed buys you risk. Caution buys you time. Decide which cost you can carry this week.",
+      bg: "",
+      coverImages: ["", "", "", ""],
+      title: "7 Quiet Systems That Compound",
+      logo: "",
+      cta: "Save this for your next big decision.",
+      sub: "Follow for one quiet system a week.",
+      handle: "@theasymmetricplaybook"
+    };
+
+    function loadData() {
+      if (window.__SLIDE_DATA__) return { ...fallback, ...window.__SLIDE_DATA__ };
+      const raw = new URLSearchParams(location.search).get("data");
+      if (!raw) return fallback;
+      try {
+        return { ...fallback, ...JSON.parse(decodeURIComponent(raw)) };
+      } catch {
+        return fallback;
+      }
+    }
+
+    const d = loadData();
+    document.getElementById("counter").textContent = d.counter;
+
+    if (d.type === "cover") {
+      document.getElementById("view-cover").classList.remove("hidden");
+      document.getElementById("cover-title").textContent = d.title;
+      (d.coverImages || []).slice(0, 4).forEach((src, i) => {
+        const el = document.getElementById("cov-" + i);
+        if (el && src) el.src = src;
+      });
+    } else if (d.type === "outro") {
+      document.getElementById("view-outro").classList.remove("hidden");
+      document.getElementById("outro-cta").textContent = d.cta;
+      document.getElementById("outro-sub").textContent = d.sub;
+      document.getElementById("outro-handle").textContent = d.handle;
+      const logoEl = document.getElementById("outro-logo");
+      if (d.logo) logoEl.src = d.logo;
+    } else {
+      document.getElementById("view-thesis").classList.remove("hidden");
+      document.getElementById("thesis-num").textContent = d.num;
+      document.getElementById("thesis-headline").textContent = d.headline;
+      document.getElementById("thesis-body").textContent = d.body;
+      const bgEl = document.getElementById("thesis-bg");
+      if (d.bg) bgEl.src = d.bg;
+    }
+  </script>
+</body>
+</html>
+feat: add reusable 1080x1350 slide template

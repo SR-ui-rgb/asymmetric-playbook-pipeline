@@ -1,7 +1,7 @@
 {
   "version": 1,
   "brand": {
-    "logo_dark": "https://raw.githubusercontent.com/SR-ui-rgb/asymmetric-playbook-pipeline/refs/heads/main/assets/monogram.png",
+    "logo_dark": "https://raw.githubusercontent.com/SR-ui-rgb/asymmetric-playbook-pipeline/refs/heads/main/assets/monogram.png"
     
   },
   "rules": {
@@ -19,8 +19,8 @@
       { "id": "chess-map", "tag": "chess", "url": "https://raw.githubusercontent.com/SR-ui-rgb/asymmetric-playbook-pipeline/refs/heads/main/assets/chess-map.jpg" },
       { "id": "guitar-notes", "tag": "guitar", "url": "https://raw.githubusercontent.com/SR-ui-rgb/asymmetric-playbook-pipeline/refs/heads/main/assets/guitar-notes.jpg" },
       { "id": "shelf-bust", "tag": "architecture", "url": "https://raw.githubusercontent.com/SR-ui-rgb/asymmetric-playbook-pipeline/refs/heads/main/assets/shelf-bust.jpg" },
-      { "id": "rain-books", "tag": "rain", "url": "https://raw.githubusercontent.com/SR-ui-rgb/asymmetric-playbook-pipeline/refs/heads/main/assets/rain-books.jpg" }
-      { "id": "coffee-dark", "tag": "workspace", "url": "https://raw.githubusercontent.com/SR-ui-rgb/asymmetric-playbook-pipeline/refs/heads/main/assets/cofee-dark.jpg" }
+      { "id": "rain-books", "tag": "rain", "url": "https://raw.githubusercontent.com/SR-ui-rgb/asymmetric-playbook-pipeline/refs/heads/main/assets/rain-books.jpg" },
+      { "id": "coffee-dark", "tag": "workspace", "url": "https://raw.githubusercontent.com/SR-ui-rgb/asymmetric-playbook-pipeline/refs/heads/main/assets/coffee-dark.jpg" }
     ],
     "outro_bg": [
       { "id": "slate-01", "tag": "minimal", "url": "https://raw.githubusercontent.com/SR-ui-rgb/asymmetric-playbook-pipeline/refs/heads/main/assets/Outro.png" }

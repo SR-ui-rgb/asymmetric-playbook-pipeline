@@ -1,8 +1,8 @@
 {
   "version": 1,
   "brand": {
-    "logo_light": "https://raw.githubusercontent.com/<your-username>/asymmetric-playbook-pipeline/main/assets/brand/ap-monogram-light.png",
-    "logo_dark": "https://raw.githubusercontent.com/<your-username>/asymmetric-playbook-pipeline/main/assets/brand/ap-monogram-dark.png"
+    "logo_dark": "https://raw.githubusercontent.com/SR-ui-rgb/asymmetric-playbook-pipeline/refs/heads/main/assets/monogram.png",
+    
   },
   "rules": {
     "avoid_consecutive_same_category": true,
@@ -10,21 +10,21 @@
   },
   "pools": {
     "cover_grid": [
-      { "id": "chess-01", "tag": "chess", "url": "REPLACE_WITH_RAW_URL_1" },
-      { "id": "library-01", "tag": "books", "url": "REPLACE_WITH_RAW_URL_2" },
-      { "id": "stairs-01", "tag": "architecture", "url": "REPLACE_WITH_RAW_URL_3" },
-      { "id": "rain-01", "tag": "weather", "url": "REPLACE_WITH_RAW_URL_4" }
+      { "id": "chess-map", "tag": "chess", "url": "https://raw.githubusercontent.com/SR-ui-rgb/asymmetric-playbook-pipeline/refs/heads/main/assets/chess-map.jpg" },
+      { "id": "guitar-notes", "tag": "guitar", "url": "https://raw.githubusercontent.com/SR-ui-rgb/asymmetric-playbook-pipeline/refs/heads/main/assets/guitar-notes.jpg" },
+      { "id": "shelf-bust", "tag": "architecture", "url": "https://raw.githubusercontent.com/SR-ui-rgb/asymmetric-playbook-pipeline/refs/heads/main/assets/shelf-bust.jpg" },
+      { "id": "rain-books", "tag": "rain", "url": "https://raw.githubusercontent.com/SR-ui-rgb/asymmetric-playbook-pipeline/refs/heads/main/assets/rain-books.jpg" }
     ],
     "thesis_bg": [
-      { "id": "chess-02", "tag": "chess", "url": "REPLACE_WITH_RAW_URL_5" },
-      { "id": "book-open-01", "tag": "books", "url": "REPLACE_WITH_RAW_URL_6" },
-      { "id": "concrete-01", "tag": "architecture", "url": "REPLACE_WITH_RAW_URL_7" },
-      { "id": "rain-02", "tag": "weather", "url": "REPLACE_WITH_RAW_URL_8" },
-      { "id": "desk-01", "tag": "workspace", "url": "REPLACE_WITH_RAW_URL_9" }
+      { "id": "chess-map", "tag": "chess", "url": "https://raw.githubusercontent.com/SR-ui-rgb/asymmetric-playbook-pipeline/refs/heads/main/assets/chess-map.jpg" },
+      { "id": "guitar-notes", "tag": "guitar", "url": "https://raw.githubusercontent.com/SR-ui-rgb/asymmetric-playbook-pipeline/refs/heads/main/assets/guitar-notes.jpg" },
+      { "id": "shelf-bust", "tag": "architecture", "url": "https://raw.githubusercontent.com/SR-ui-rgb/asymmetric-playbook-pipeline/refs/heads/main/assets/shelf-bust.jpg" },
+      { "id": "rain-books", "tag": "rain", "url": "https://raw.githubusercontent.com/SR-ui-rgb/asymmetric-playbook-pipeline/refs/heads/main/assets/rain-books.jpg" }
+      { "id": "coffee-dark", "tag": "workspace", "url": "https://raw.githubusercontent.com/SR-ui-rgb/asymmetric-playbook-pipeline/refs/heads/main/assets/cofee-dark.jpg" }
     ],
     "outro_bg": [
-      { "id": "slate-01", "tag": "minimal", "url": "REPLACE_WITH_RAW_URL_10" }
+      { "id": "slate-01", "tag": "minimal", "url": "https://raw.githubusercontent.com/SR-ui-rgb/asymmetric-playbook-pipeline/refs/heads/main/assets/Outro.png" }
     ]
   }
 }
-feat: add reusable asset manifest for slide rotation
+
